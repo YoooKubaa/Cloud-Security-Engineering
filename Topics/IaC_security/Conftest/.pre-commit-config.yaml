@@ -1,1 +1,6 @@
-
+repos:
+  - repo: [https://github.com/open-policy-agent/conftest](https://github.com/open-policy-agent/conftest)
+    rev: v0.46.0
+    hooks:
+      - id: conftest-test
+        args: ["-p", "policy/"]
