@@ -86,12 +86,3 @@ FAIL | S3 bucket 'aws_s3_bucket.public_assets' must not use public-read ACL
 FAIL | Security group 'aws_security_group.bastion' exposes SSH (port 22) to 0.0.0.0/0
 ----------------------------------------------------------------
 ```
-
-## 🎯 Portfolio Value (STAR Method)
-- Situation (S): Running raw opa eval commands requires boilerplate query paths (-d, -i, package expressions) for every file type, adding friction for developers testing configs locally.
-
-- Task (T): Streamline Policy-as-Code adoption with a folder-based Conftest runner that supports pre-commit workflows, multiple output formats, and CI/CD exit codes.
-
-- Action (A): Created modular Rego policies (policy/deny_public_s3.rego, policy/deny_open_ssh.rego) and built a Python CLI wrapper (argparse, subprocess, json) supporting both native conftest execution and standalone --mock evaluation.
-
-- Result (R): Lowered the barrier to shift-left security testing by letting engineers catch S3 and SSH exposure violations locally before opening a pull request.
